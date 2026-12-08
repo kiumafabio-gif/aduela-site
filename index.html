@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aduela Contemporânea</title>
+<meta name="description" content="Aduela Contemporânea, Lda — produtos, serviços e parceiros. Lisboa, Portugal.">
+<style>
+  :root{
+    --fundo:#060d16; --painel:#0d2033; --tinta:#eef4f8; --suave:#93a7b8;
+    --linha:rgba(255,255,255,.12); --ambar:#e8a33d; --claro:#f2f6f8;
+    --larg:min(1180px,92vw);
+    --serif:ui-serif,Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--fundo);color:var(--tinta);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:inherit}
+
+  /* ---------- barra ---------- */
+  .barra{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:20px;
+    padding:14px max(16px,4vw);background:rgba(6,13,22,.82);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--linha);flex-wrap:wrap}
+  .marca{display:flex;align-items:center;gap:8px;font-weight:700;margin-right:auto}
+  .barra nav{display:flex;gap:18px;font-size:14px}
+  .barra nav a{color:var(--suave);text-decoration:none}
+  .barra nav a:hover{color:var(--tinta)}
+  .idioma{display:flex;gap:8px;font-size:13px;color:var(--suave)}
+  .idioma button{background:0;border:0;color:inherit;cursor:pointer;font:inherit;padding:0}
+  .idioma button[aria-pressed="true"]{color:var(--tinta);font-weight:600}
+
+  /* ---------- hero ---------- */
+  .palco{height:190vh;position:relative}
+  .hero{position:sticky;top:64px;margin:max(16px,3vw) auto;width:var(--larg);
+    height:min(76vh,760px);border-radius:28px;overflow:hidden;
+    background:linear-gradient(180deg,#0d2033,#07131f)}
+  .ripas{position:absolute;inset:0;display:flex;gap:4px;padding:6px}
+  .ripa{flex:1;border-radius:3px;background:
+      linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 42%,rgba(255,255,255,0) 70%),
+      linear-gradient(180deg,#143049,#0b1d2e);
+    border-left:1px solid rgba(255,255,255,.14);transform-origin:50% 0;will-change:transform}
+  .brilho{position:absolute;left:-10%;right:-10%;top:48%;height:16%;
+    background:radial-gradient(60% 100% at 50% 50%,rgba(232,163,61,.85),rgba(232,163,61,0) 70%);
+    filter:blur(14px);pointer-events:none}
+  .lasca{position:absolute;right:-6%;top:-10%;width:34%;height:130%;
+    background:var(--claro);border-radius:36px;transform:rotate(7deg);opacity:.96}
+  .hero .dizeres{position:absolute;inset:0;padding:clamp(18px,3vw,34px);display:flex;
+    flex-direction:column;justify-content:space-between;pointer-events:none}
+  .topo{display:flex;justify-content:space-between;font-size:clamp(15px,2.2vw,22px)}
+  .topo .dir{color:#0d2033;font-weight:600}
+  .rodape-hero{text-align:center;font-size:clamp(10px,1.4vw,12px);letter-spacing:.22em;color:var(--suave)}
+
+  /* ---------- secções ---------- */
+  main{width:var(--larg);margin:0 auto;padding:clamp(28px,6vw,72px) 0 0;position:relative;z-index:2;background:var(--fundo)}
+  section{margin-bottom:clamp(40px,8vw,104px)}
+  .etiqueta{font-size:11px;letter-spacing:.26em;color:var(--suave);margin:0 0 14px}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,5.4vw,56px);
+    line-height:1.06;margin:0 0 10px}
+  .sub{color:var(--suave);font-size:clamp(15px,2vw,18px);margin:0 0 26px;max-width:46ch}
+  .sub:empty{display:none}
+
+  .faixa{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .faixa.lado{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+    gap:12px;padding-bottom:10px;-webkit-overflow-scrolling:touch}
+  .faixa.lado .item{min-width:min(330px,76vw);scroll-snap-align:start}
+  .item{border:1px solid var(--linha);border-radius:18px;padding:20px 22px;
+    background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));
+    min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:8px;
+    min-height:116px}
+  .item .nome{font-size:clamp(17px,2.2vw,20px)}
+  .item .texto{color:var(--suave);font-size:15px;line-height:1.5}
+  .item .texto:empty{display:none}
+  .contacto .item{min-height:0}
+  .contacto a.item{text-decoration:none}
+  .contacto a.item:hover{border-color:rgba(232,163,61,.6)}
+  .nota{color:var(--suave);font-size:15px;margin-top:12px}
+
+  /* ---------- bolha ---------- */
+  .bolha{position:fixed;z-index:20;bottom:22px;left:50%;transform:translateX(-50%);
+    display:flex;gap:8px;padding:8px;border-radius:999px;
+    background:rgba(10,17,23,.86);border:1px solid rgba(255,255,255,.2);
+    backdrop-filter:blur(16px)}
+  .bolha button{border:0;border-radius:999px;padding:10px 14px;cursor:pointer;
+    font:inherit;font-size:14px;color:#d7e3ea;background:transparent}
+  .bolha button[aria-pressed="true"]{color:#102331;background:#d7e3ea}
+
+  footer{border-top:1px solid var(--linha);padding:26px max(16px,4vw) 48px;
+    color:var(--suave);font-size:14px;position:relative;z-index:2;background:var(--fundo)}
+  footer .dentro{width:var(--larg);margin:0 auto;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+  footer a{color:var(--suave);text-decoration:none}
+  footer a:hover{color:var(--tinta)}
+
+  /* ---------- ecrã estreito (no fim: estas regras ganham) ---------- */
+  @media (max-width:1023px){
+    .bolha{display:none}
+    .faixa.lado{display:grid;grid-template-columns:1fr;overflow:visible}
+    .faixa.lado .item{min-width:0}
+  }
+  @media (max-width:760px){
+    .palco{height:auto}
+    .hero{position:relative;top:0;height:auto;aspect-ratio:3/4}
+    .lasca{width:46%;right:-14%}
+    .topo{flex-direction:column;gap:2px;align-items:flex-start}
+    .topo .dir{color:var(--tinta);font-weight:600}
+    .barra{gap:10px 16px}
+    .barra nav{order:3;width:100%;gap:14px}
+  }
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <span class="marca">
+    <svg width="34" height="14" viewBox="0 0 34 14" aria-hidden="true">
+      <path d="M0 7h4l2-5 2 10 2-7 2 4 2-6 2 8 2-5 2 3 2-4 2 2h8"
+            fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+    </svg>
+    Aduela/
+  </span>
+  <nav>
+    <a href="#produtos"  data-pt="Produtos"  data-en="Products">Produtos</a>
+    <a href="#servicos"  data-pt="Serviços"  data-en="Services">Serviços</a>
+    <a href="#parceiros" data-pt="Parceiros" data-en="Partners">Parceiros</a>
+    <a href="#contacto"  data-pt="Contacto"  data-en="Contact">Contacto</a>
+  </nav>
+  <span class="idioma">
+    <button type="button" id="bt-pt" aria-pressed="true">Português</button><span>|</span>
+    <button type="button" id="bt-en" aria-pressed="false">English</button>
+  </span>
+</header>
+
+<div class="palco">
+  <div class="hero">
+    <div class="ripas" id="ripas"></div>
+    <div class="brilho"></div>
+    <div class="lasca"></div>
+    <div class="dizeres">
+      <div class="topo"><span>Aduela/</span><span class="dir">/Contemporânea</span></div>
+      <div class="rodape-hero" data-pt="DESCE PARA AVANÇAR ↓" data-en="SCROLL TO CONTINUE ↓">DESCE PARA AVANÇAR ↓</div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section id="produtos">
+    <p class="etiqueta">01 / <span data-pt="PRODUTOS" data-en="PRODUCTS">PRODUTOS</span></p>
+    <h2 data-pt="Produtos." data-en="Products.">Produtos.</h2>
+    <p class="sub" data-campo="sub-produtos"></p>
+    <div class="faixa lado">
+      <div class="item"><span class="nome">TVDesk</span><span class="texto" data-campo="p-tvdesk"></span></div>
+      <div class="item"><span class="nome" data-pt="App TVDesk" data-en="TVDesk App">App TVDesk</span><span class="texto" data-campo="p-app"></span></div>
+      <div class="item"><span class="nome">Desk</span><span class="texto" data-campo="p-desk"></span></div>
+      <div class="item"><span class="nome">Clean Card</span><span class="texto" data-campo="p-cleancard"></span></div>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <p class="etiqueta">02 / <span data-pt="SERVIÇOS" data-en="SERVICES">SERVIÇOS</span></p>
+    <h2 data-pt="Serviços." data-en="Services.">Serviços.</h2>
+    <p class="sub" data-campo="sub-servicos"></p>
+    <div class="faixa lado">
+      <div class="item"><span class="nome">Barbershop</span><span class="texto" data-campo="s-barbershop"></span></div>
+      <div class="item"><span class="nome" data-pt="Instalação de Ar Condicionado" data-en="Air conditioning installation">Instalação de Ar Condicionado</span><span class="texto" data-campo="s-ar"></span></div>
+      <div class="item"><span class="nome" data-pt="Serralharia" data-en="Metalwork">Serralharia</span><span class="texto" data-campo="s-serralharia"></span></div>
+      <div class="item"><span class="nome" data-pt="Remodelação de interiores" data-en="Interior remodelling">Remodelação de interiores</span><span class="texto" data-campo="s-remodelacao"></span></div>
+    </div>
+  </section>
+
+  <section id="parceiros">
+    <p class="etiqueta">03 / <span data-pt="PARCEIROS" data-en="PARTNERS">PARCEIROS</span></p>
+    <h2 data-pt="Parceiros." data-en="Partners.">Parceiros.</h2>
+    <p class="sub" data-campo="sub-parceiros"></p>
+    <div class="faixa lado">
+      <div class="item"><span class="nome">Partners TVDesk</span><span class="texto" data-campo="pa-partners"></span></div>
+      <div class="item"><span class="nome" data-pt="Bancos" data-en="Banks">Bancos</span><span class="texto" data-campo="pa-bancos"></span></div>
+      <div class="item"><span class="nome" data-pt="Contabilidade" data-en="Accounting">Contabilidade</span><span class="texto" data-campo="pa-contabilidade"></span></div>
+      <div class="item"><span class="nome" data-pt="Advocacia" data-en="Legal">Advocacia</span><span class="texto" data-campo="pa-advocacia"></span></div>
+      <div class="item"><span class="nome" data-pt="Oficina Mecânica" data-en="Car workshop">Oficina Mecânica</span><span class="texto" data-campo="pa-oficina"></span></div>
+    </div>
+  </section>
+
+  <section id="contacto" class="contacto">
+    <p class="etiqueta">04 / <span data-pt="CONTACTO" data-en="CONTACT">CONTACTO</span></p>
+    <h2 data-pt="Fale connosco." data-en="Talk to us.">Fale connosco.</h2>
+    <div class="faixa">
+      <a class="item" href="mailto:geral@aduelacontemporanea.pt">
+        <span class="nome" data-pt="Fale connosco" data-en="Talk to us">Fale connosco</span></a>
+      <a class="item" href="mailto:geral@aduelacontemporanea.pt?subject=Pedido%20de%20or%C3%A7amento">
+        <span class="nome" data-pt="Pedir orçamento" data-en="Request a quote">Pedir orçamento</span></a>
+      <a class="item" href="mailto:geral@aduelacontemporanea.pt">
+        <span class="nome">geral@aduelacontemporanea.pt</span></a>
+    </div>
+    <p class="nota">Lisboa / Portugal</p>
+  </section>
+</main>
+
+<div class="bolha" id="bolha">
+  <button type="button" id="bt-h" aria-pressed="true">↔︎ Horizontal</button>
+  <button type="button" id="bt-v" aria-pressed="false">↕︎ Vertical</button>
+</div>
+
+<footer>
+  <div class="dentro">
+    <span>© <span id="ano"></span> Aduela Contemporânea, Lda</span>
+    <span>
+      <span data-pt="Política de Privacidade" data-en="Privacy Policy">Política de Privacidade</span> ·
+      <span data-pt="Termos" data-en="Terms">Termos</span> ·
+      <span>Instagram</span> ·
+      <span>LinkedIn</span>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ripas do hero, com reacção ao scroll */
+  var alvo = document.getElementById("ripas");
+  var estreito = window.matchMedia("(max-width: 760px)").matches;
+  var n = estreito ? 14 : 22;
+  var ripas = [];
+  for (var i = 0; i < n; i++) {
+    var r = document.createElement("div");
+    r.className = "ripa";
+    alvo.appendChild(r);
+    ripas.push(r);
+  }
+  var palco = document.querySelector(".palco");
+  function desenhar(){
+    var p = 0;
+    if (!estreito) {
+      var cx = palco.getBoundingClientRect();
+      var total = cx.height - window.innerHeight;
+      p = total > 0 ? Math.min(1, Math.max(0, -cx.top / total)) : 0;
+    }
+    for (var i = 0; i < n; i++) {
+      var d = (i / (n - 1) - 0.5) * 2;             /* -1 .. 1 */
+      var giro = d * (2.4 + p * 5.5);
+      var desce = Math.abs(d) * (14 + p * 46);
+      ripas[i].style.transform = "rotate(" + giro.toFixed(2) + "deg) translateY(" + desce.toFixed(1) + "px)";
+      ripas[i].style.opacity = (0.72 + 0.28 * (1 - Math.abs(d))).toFixed(2);
+    }
+  }
+  desenhar();
+  var pendente = false;
+  window.addEventListener("scroll", function(){
+    if (pendente) return;
+    pendente = true;
+    requestAnimationFrame(function(){ desenhar(); pendente = false; });
+  }, {passive:true});
+  window.addEventListener("resize", function(){
+    estreito = window.matchMedia("(max-width: 760px)").matches;
+    desenhar();
+  });
+
+  /* modo horizontal / vertical — a bolha só existe acima de 1024 */
+  var bh = document.getElementById("bt-h"), bv = document.getElementById("bt-v");
+  function modo(lado){
+    document.querySelectorAll(".faixa.lado, .faixa.empe").forEach(function(f){
+      f.classList.toggle("lado", lado);
+      f.classList.toggle("empe", !lado);
+    });
+    bh.setAttribute("aria-pressed", String(lado));
+    bv.setAttribute("aria-pressed", String(!lado));
+    try { localStorage.setItem("aduela-modo", lado ? "h" : "v"); } catch (e) {}
+  }
+  bh.onclick = function(){ modo(true); };
+  bv.onclick = function(){ modo(false); };
+  var guardadoModo = "h";
+  try { guardadoModo = localStorage.getItem("aduela-modo") || "h"; } catch (e) {}
+  if (window.matchMedia("(max-width: 1023px)").matches) modo(false);
+  else if (guardadoModo === "v") modo(false);
+
+  /* idioma */
+  var bpt = document.getElementById("bt-pt"), ben = document.getElementById("bt-en");
+  function por(lang){
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-pt]").forEach(function(e){
+      var v = e.getAttribute("data-" + lang);
+      if (v) e.textContent = v;
+    });
+    bpt.setAttribute("aria-pressed", String(lang === "pt"));
+    ben.setAttribute("aria-pressed", String(lang === "en"));
+    try { localStorage.setItem("aduela-idioma", lang); } catch (e) {}
+  }
+  bpt.onclick = function(){ por("pt"); };
+  ben.onclick = function(){ por("en"); };
+  var guardado = "pt";
+  try { guardado = localStorage.getItem("aduela-idioma") || "pt"; } catch (e) {}
+  if (guardado === "en") por("en");
+
+  document.getElementById("ano").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
